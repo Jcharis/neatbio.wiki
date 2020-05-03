@@ -12,6 +12,26 @@ using the `neatbio.sequtils`.
 #### Handling Sequences
 + Neatbio offers the ability to analyze sequences for more insight
 + You can create a simple Sequence Object for working with DNA and RNA
++ You can also do the basic sequence activities such as transcription,translation and complements as well as `find,count and index`.
+
+```python
+>>>import neatbio as nt
+>>> seq1 = nt.Sequence('ATGCATTGA')
+>>> seq1.transcribe()
+'AUGCAUUGA'
+>>> mrna = seq1.transcribe()
+>>> nt.Sequence(mrna).back_transcribe()
+'ATGCATTGA'
+>>> 
+
+>>> seq1.translate()
+'MH*'
+>>> seq1.translate
+```
+
+#### DNA Composition - GC and AT Content and Frequency
+With neatbio you can get the `gc` and `at` content as attributes as well as the frequency of both using the `gc_frequency` and `at_frequency` respectively.
+There is also  `gc_content` and `at_content` functions that you can import from the `sequtils` subpackage.
 ```python
 >>>import neatbio as nt
 >>> seq1 = nt.Sequence('ATGCATTGA')
@@ -23,16 +43,6 @@ using the `neatbio.sequtils`.
 66.66666666666666
 >>> seq1.at_frequency()
 6
->>> seq1.transcribe()
-'AUGCAUUGA'
->>> mrna = seq1.transcribe()
->>> nt.Sequence(mrna).back_transcribe()
-'ATGCATTGA'
->>> 
-
->>> seq1.translate()
-'MH*'
->>> seq1.translate
 ```
 
 #### Working with Proteins
@@ -71,6 +81,12 @@ to get the full amino acid name.
 ```
 
 #### Generate DotPlot
+A dot plot is a graphical method that allows the comparison of two biological sequences and
+identify regions of close similarity between them.
+• Dot plots compare two sequences by organizing one sequence on the x-axis, and another on
+the y-axis, of a plot.
+`neatbio` allows us to generate dotplot between two sequence.
+
 ```python
 >>> import neatbio as nt 
 >>> import neatbio.sequtils as utils
@@ -94,11 +110,15 @@ T|        ■
 ```
 
 #### Reading FASTA Files
+Although there are several biological data file formats we only support reading of FASTA file for now.
+With the `read_fasta` you can fetch data from FASTA files which will return a dictionary with the header and the sequence record
+
 ```python
 >>> import neatbio as nt 
 >>> file1 = nt.read_fasta('sequence.fasta')
 >>> file1['seqRecord']
-
+....
+>>> file1['header']
 
 >>> seq1 = nt.Sequence(file1['seqRecord'])
 ```
