@@ -8,7 +8,7 @@ NeatBio(neatbio): A Simple Yet Another Bioinformatics Library for DNA,RNA and Pr
 + It is meant to complement these powerful library in a simple way.
 + This was built in the BioInformatics with Python Course as an educational step on how to create custom functions for sequence analysis. It was then converted into a simple python library.
 
-The NeatBio project is maintained by @jcharis but contributors are gladly welcomed.
+NeatBio is part of the NEAT project which is maintained by @jcharis but contributors are gladly welcomed.
 
 
 ### Features
@@ -18,6 +18,7 @@ The NeatBio project is maintained by @jcharis but contributors are gladly welcom
 + Kmers Generation and Kmer Distance
 + Probable Back Translation of Amino Acids
 + Reading FASTA files
++ Sequence Alignment
 
 ### Getting Started
 ### Installation
