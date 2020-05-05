@@ -6,6 +6,7 @@ NeatBio comes with 2 main classes for handling and creating sequence
 
 There is also the sequtils subpackage that offer several utilities for working with sequences - which is accessed
 using the `neatbio.sequtils`.
+For sequence alignment which is still experimental, there is the neatbio.alignments for global and local alignments.
 
 
 ### Usage
@@ -20,7 +21,7 @@ using the `neatbio.sequtils`.
 >>> seq1.transcribe()
 'AUGCAUUGA'
 >>> mrna = seq1.transcribe()
->>> nt.Sequence(mrna).back_transcribe()
+>>> mrna.back_transcribe()
 'ATGCATTGA'
 >>> 
 
@@ -57,8 +58,13 @@ back-translation as multiple codons can represent the same amino acid.
 >>> protein1 = nt.ProteinSeq('MIT')
 >>> protein1
 ProteinSeq(seq='MIT')
+>>> protein1 = nt.ProteinSeq('MIT')
 >>> protein1.back_translate()
-'ATGATAACT'
+Sequence(seq='ATGATAACT')
+>>> protein1.aromaticity()
+0.0
+>>> protein1.get_amino_acid_percentage()
+{'A': 0.0, 'C': 0.0, 'D': 0.0, 'E': 0.0, 'F': 0.0, 'G': 0.0, 'H': 0.0, 'I': 0.3333333333333333, 'K': 0.0, 'L': 0.0, 'M': 0.3333333333333333, 'N': 0.0, 'P': 0.0, 'Q': 0.0, 'R': 0.0, 'S': 0.0, 'T': 0.3333333333333333, 'V': 0.0, 'W': 0.0, 'Y': 0.0, '*': 0.0, '-': 0.0}
 
 ```
 
