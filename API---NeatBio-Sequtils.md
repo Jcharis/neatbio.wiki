@@ -3,6 +3,7 @@
 + [neatbio.sequtils](#nt_sequtils)
 + [neatbio.sequtils.at_content](#nt_sequtils_at_content)
 + [neatbio.sequtils.at_frequency](#nt_sequtils_at_frequency)
++ [neatbio.sequtils.back_translate](#nt_sequtils_back_translate)
 + [neatbio.sequtils.convert_1to3](#nt_sequtils_convert_1to3)
 + [neatbio.sequtils.convert_3to1](#nt_sequtils_convert_3to1)
 + [neatbio.sequtils.count_kmers](#nt_sequtils_count_kmers)
@@ -37,6 +38,21 @@ Reads a FASTA file format and return a dictionary with the header and seqRecord.
 ```python
 >>> import neatbio as nt 
 >>> seqfile1 = nt.read_fasta('sequence.fasta')
+
+```
+**neatbio.sequtils.back_translate(seq)**<a name="nt_sequtils_back_translate"><a>
+Returns a probable DNA sequence of A Protein as a back translation. Since most codons may encode
+for the same Amino Acid the result may not always be 100% accurate.
+```python
+>>> import neatbio.sequtils as utils
+>>> utils.back_translate('MITITV')
+'ATGATAACTATAACTGTT'
+>>> dna2 = nt.Sequence('ATGATAACTATAACTGTT')
+>>> dna2
+Sequence(seq='ATGATAACTATAACTGTT',seqtype='DNA')
+>>> dna2.translate()
+'MITITV'
+>>> 
 
 ```
 
