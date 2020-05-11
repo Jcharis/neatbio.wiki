@@ -2,7 +2,7 @@
 This page gives a simple overview of all the various objects,functions and methods of neatbio.
 
 There are two main subpackages.
-+ neatbio.sequtils
++ [neatbio.sequtils](https://github.com/Jcharis/neatbio/wiki/API-reference---NeatBio-Sequtils)
 + neatbio.alignments
 
 ### NeatBio Core
